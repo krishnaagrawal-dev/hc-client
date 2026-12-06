@@ -1,0 +1,24 @@
+# Weekly: fail if herdr-core's published schema moved on, so the types get regenerated.
+name: Schema drift
+
+on:
+  schedule:
+    - cron: '0 6 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  drift:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compare with herdr-core master
+        run: |
+          curl -fsSL https://raw.githubusercontent.com/herdrdev/herdr-core/master/schema/hc.openrpc.json -o /tmp/upstream.json
+          if ! cmp -s /tmp/upstream.json schema/hc.openrpc.json; then
+            echo "::error::herdr-core's hc.openrpc.json changed. Copy it to schema/, update schema/SOURCE_COMMIT, run npm run generate."
+            diff <(jq -r '.methods[].name' schema/hc.openrpc.json | sort) <(jq -r '.methods[].name' /tmp/upstream.json | sort) || true
+            exit 1
+          fi

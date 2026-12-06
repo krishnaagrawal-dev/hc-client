@@ -1,0 +1,59 @@
+{
+  "name": "@krishnaagrawal-dev/hc-client",
+  "version": "0.1.0",
+  "description": "Typed TypeScript client for herdr-core (hc): every JSON-RPC method, framed attach streams, live events. Works in Node and, through a relay, in the browser.",
+  "keywords": [
+    "herdr",
+    "herdr-core",
+    "hc",
+    "coding-agents",
+    "terminal",
+    "json-rpc",
+    "openrpc"
+  ],
+  "license": "Apache-2.0",
+  "author": "Krishna Agrawal (https://github.com/krishnaagrawal-dev)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/krishnaagrawal-dev/hc-client.git"
+  },
+  "homepage": "https://github.com/krishnaagrawal-dev/hc-client#readme",
+  "bugs": "https://github.com/krishnaagrawal-dev/hc-client/issues",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "sideEffects": false,
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js"
+    },
+    "./node": {
+      "types": "./dist/node.d.ts",
+      "import": "./dist/node.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "schema/hc.openrpc.json",
+    "schema/SOURCE_COMMIT"
+  ],
+  "scripts": {
+    "generate": "node scripts/generate.mjs",
+    "check:generated": "node scripts/generate.mjs --check",
+    "build": "rm -rf dist && tsc -p tsconfig.build.json",
+    "typecheck": "tsc -p tsconfig.json --noEmit",
+    "typecheck:examples": "tsc -p tsconfig.examples.json --noEmit",
+    "test": "vitest run test/unit",
+    "test:integration": "vitest run test/integration",
+    "test:all": "vitest run",
+    "prepublishOnly": "npm run check:generated && npm run typecheck && npm test && npm run build && npm run typecheck:examples"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "typescript": "^5.7.0",
+    "vitest": "^3.0.0"
+  }
+}
