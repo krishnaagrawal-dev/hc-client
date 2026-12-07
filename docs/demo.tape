@@ -1,32 +1,29 @@
 # Records docs/demo.gif with VHS (https://github.com/charmbracelet/vhs):
 #   brew install vhs && npm run build && vhs docs/demo.tape
-# Starts three fake agents in hc, shows the live board, then answers the blocked one.
+# Uses its own hc session (HC_SESSION=demo), so your real terminals stay out of it.
 
 Output docs/demo.gif
 Set Shell zsh
 Set FontSize 15
 Set Width 1100
-Set Height 520
+Set Height 480
 Set Padding 16
 Set Theme "Catppuccin Mocha"
-Set TypingSpeed 35ms
+Set TypingSpeed 40ms
 
 Hide
-Type "export E=$(printf '\\033') && clear" Enter
-Type `hc run --bg --name tests "printf \"$E]7501;state=working$E\\\\\"; sleep 4; printf \"$E]7501;state=done$E\\\\\"; sleep 60"` Enter
-Type `hc run --bg --name reviewer "sleep 2; printf \"$E]7501;state=blocked:msg=Allow git push?$E\\\\\"; read a; printf \"$E]7501;state=working$E\\\\\"; sleep 60"` Enter
-Type `hc run --bg --name docs "printf \"$E]7501;state=idle$E\\\\\"; sleep 60"` Enter
-Type "clear" Enter
+Type "export HC_SESSION=demo && hc server start >/dev/null && sh docs/demo-agents.sh && clear" Enter
+Sleep 1s
 Show
 
 Type "node examples/board.ts" Enter
-Sleep 6s
-Hide
+Sleep 5s
 Ctrl+C
-Type "hc send reviewer --force yes && clear" Enter
-Show
+Type "hc send --force reviewer yes" Enter
+Sleep 1s
 Type "node examples/board.ts" Enter
-Sleep 3s
+Sleep 5s
 Ctrl+C
+
 Hide
-Type "hc kill tests reviewer docs" Enter
+Type "sh docs/demo-agents.sh stop && hc server stop >/dev/null" Enter
