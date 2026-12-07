@@ -7,7 +7,7 @@
 import { TerminalWatcher, connect, type Terminal } from '@krishnaagrawal-dev/hc-client/node';
 
 const COLOR: Record<string, string> = {
-  blocked: '\x1b[41;97m',
+  blocked: '\x1b[1;30;41m',
   error: '\x1b[31m',
   working: '\x1b[33m',
   done: '\x1b[32m',
@@ -45,6 +45,7 @@ watcher.on('close', () => process.exit(0));
 draw();
 
 process.on('SIGINT', () => {
+  process.stdout.write('\n');
   hc.close();
   process.exit(0);
 });

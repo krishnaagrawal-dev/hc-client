@@ -5,8 +5,8 @@
 Output docs/demo.gif
 Set Shell zsh
 Set FontSize 15
-Set Width 1100
-Set Height 480
+Set Width 960
+Set Height 300
 Set Padding 16
 Set Theme "Catppuccin Mocha"
 Set TypingSpeed 40ms
