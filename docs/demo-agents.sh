@@ -16,6 +16,6 @@ st='printf "\033]7501;%s\033\\\\"'
 b64() { printf '%s' "$1" | base64 | tr -d '\n'; }
 report() { printf "$st" "state=$1:msg=$(b64 "$2")"; }
 
-hc run --bg --name tests "$(report working 'Running 412 tests'); sleep 5; $(report done 'All tests pass'); sleep 120" >/dev/null
+hc run --bg --name tests "$(report working 'Running 412 tests'); sleep 10; $(report done 'All tests pass'); sleep 120" >/dev/null
 hc run --bg --name reviewer "$(report working 'Reviewing PR #42'); sleep 2; $(report blocked 'Allow git push?'); read answer; $(report working 'Pushing branch'); sleep 120" >/dev/null
 hc run --bg --name docs "$(report idle 'Waiting for a task'); sleep 120" >/dev/null
