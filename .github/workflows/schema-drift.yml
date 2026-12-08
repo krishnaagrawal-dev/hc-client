@@ -13,7 +13,7 @@ jobs:
   drift:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - name: Compare with herdr-core master
         run: |
           curl -fsSL https://raw.githubusercontent.com/herdrdev/herdr-core/master/schema/hc.openrpc.json -o /tmp/upstream.json
