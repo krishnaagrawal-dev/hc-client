@@ -1,0 +1,20 @@
+name: Feature request
+description: Suggest a new API or a change to how hc-client behaves
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The task you want to get done, not the solution yet.
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like the API to look like?
+      render: ts
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: What do you do today instead?

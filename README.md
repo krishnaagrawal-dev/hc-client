@@ -123,7 +123,7 @@ Integration tests start a throwaway core with its own `HC_SESSION`, `HOME` and X
 
 ## Status
 
-Early (0.x), like herdr-core's protocol itself. A community project: not affiliated with herdr. Issues and ideas are welcome.
+Early (0.x), like herdr-core's protocol itself. A community project: not affiliated with herdr. Issues and ideas are welcome: see [CONTRIBUTING.md](CONTRIBUTING.md). Report security problems privately, as [SECURITY.md](SECURITY.md) describes.
 
 ## License
 

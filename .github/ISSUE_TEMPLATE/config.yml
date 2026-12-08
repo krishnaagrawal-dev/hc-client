@@ -1,0 +1,8 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Bug in herdr-core (hc) itself
+    url: https://github.com/herdrdev/herdr-core/issues
+    about: Wrong replies or crashes in the core belong in herdr-core's issues.
+  - name: Security problem
+    url: https://github.com/krishnaagrawal-dev/hc-client/security/advisories/new
+    about: Report it privately. Please don't open a public issue.
