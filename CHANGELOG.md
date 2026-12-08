@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.0 (unreleased)
+## 0.1.0 (2026-12-08)
 
 - Typed `call()` for all 39 herdr-core methods, generated from `hc.openrpc.json` (herdr-core 0.1.23).
 - Framed connection with `hello` handshake, side-by-side calls, cancellation and timeouts.
